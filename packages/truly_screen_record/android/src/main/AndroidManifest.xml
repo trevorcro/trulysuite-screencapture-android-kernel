@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Camera's Screen Capture (TrulyScreenRecordPlugin.kt), out of
+     truly_camera (the user asked, 2026-10-26: each Play-restricted
+     permission in one package, which an app gets only by depending on it).
+     Only Truly Suite Screen Capture depends on it (2026-11-14; it was the
+     Camera's); an app with the camera alone has none of this. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- "Share Screen" (ScreenRecordService.kt): records the screen (media
+         projection) with the microphone, while a bubble of the front camera
+         floats over other apps (FaceBubble.kt, and NotSharingBanner.kt over
+         an app that blocks capture: "Display over other apps", which the
+         user turns on in Android settings). Its notification's Stop needs
+         POST_NOTIFICATIONS on Android 13+. CAMERA and RECORD_AUDIO are
+         truly_camera's too; declared here as well, as the service uses them
+         itself (ScreenRecordChannel.kt asks for them). -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CAMERA" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- Telling our other apps it records (the user asked, 2026-11-18:
+         Truly Pocket Dial Protector holds off its protection screen):
+         heard only by apps signed with our release key. Also declared by
+         truly_pocket_guard, same name and signature. -->
+    <permission
+        android:name="com.trulysuite.permission.RECORDING_STATE"
+        android:protectionLevel="signature" />
+
+    <application>
+        <!-- "Share Screen": the screen recording and its face bubble. -->
+        <service
+            android:name="org.unifiedhub.truly_screen_record.ScreenRecordService"
+            android:exported="false"
+            android:foregroundServiceType="mediaProjection|camera|microphone" />
+    </application>
+</manifest>

@@ -1,0 +1,66 @@
+name: truly_suite_screen_capture
+description: "Truly Suite Screen Capture: your phone's screen and voice recorded, with a bubble of your face."
+publish_to: 'none'
+
+version: 0.1.0+1
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+  flutter: ">=3.22.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # Everything Screen Capture is (the user asked, 2026-11-14: out of the
+  # Camera into its own app): ScreenCapturePage, the recording service and
+  # the face bubble; its permissions come with it.
+  truly_screen_record:
+    path: ../packages/truly_screen_record
+  # The recordings' cards (play, trim, share, save, delete).
+  truly_camera_roll:
+    path: ../packages/truly_camera_roll
+  # Settings' Saving to phone card (SaveChoiceCard, 2026-11-27); already
+  # in the app through truly_camera_roll.
+  truly_media:
+    path: ../packages/truly_media
+  # The Trash, through truly_camera_roll (the user asked, 2026-11-18).
+  truly_trash:
+    path: ../packages/truly_trash
+  # Trimming and making a recording H.264 before it is saved.
+  truly_ffmpeg:
+    path: ../packages/truly_ffmpeg
+  truly_ui:
+    path: ../packages/truly_ui
+  # The Permissions card in settings (the user asked, 2026-10-27).
+  truly_permissions:
+    path: ../packages/truly_permissions
+  # The bar every Truly app shows until dismissed (the user asked, 2026-10-22).
+  truly_notices:
+    path: ../packages/truly_notices
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+  # tool/store_screens_test.dart's helpers (Google Play's screenshots).
+  truly_store_screens:
+    path: ../packages/truly_store_screens
+  # The launcher icons (branding/truly-suite-icons/make_icons.js draws them).
+  flutter_launcher_icons: ^0.14.4
+
+# The Truly Suite icon: drawn by branding/truly-suite-icons/make_icons.js
+# into assets/icon; then run `dart run flutter_launcher_icons`.
+flutter_launcher_icons:
+  image_path: "assets/icon/app_icon.png"
+  android: true
+  # The iPhone build (2026-12-14): no transparency, which the App Store
+  # refuses in an app icon.
+  ios: true
+  remove_alpha_ios: true
+  adaptive_icon_background: "assets/icon/app_icon_background.png"
+  adaptive_icon_foreground: "assets/icon/app_icon_foreground.png"
+  adaptive_icon_foreground_inset: 0
+  min_sdk_android: 24
+
+flutter:
+  uses-material-design: true

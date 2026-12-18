@@ -1,0 +1,44 @@
+name: truly_screen_record
+description: "Screen Capture (out of truly_camera 2026-10-26, its own app Truly Suite Screen Capture 2026-11-14): the screen recorded with a bubble of the user's face, through a mediaProjection/camera/microphone foreground service and an overlay, and ScreenCapturePage. An app opts in by depending on it (FOREGROUND_SERVICE_MEDIA_PROJECTION/CAMERA/MICROPHONE and SYSTEM_ALERT_WINDOW for screen recording are declared here). On the iPhone (2026-12-14): iOS's Start Broadcast sheet for the app's Broadcast Upload extension, and its recordings filed in the same list."
+publish_to: 'none'
+version: 0.1.0
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+  flutter: ">=3.22.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # The roll a recording is filed in and its item cards (TakenItems), with
+  # no camera library (2026-11-14: Screen Capture is its own app; the
+  # Camera no longer has it, and its Do Not Disturb question went with it).
+  truly_camera_roll:
+    path: ../truly_camera_roll
+  # The house sheet (trulySheet), 2026-11-05.
+  truly_ui:
+    path: ../truly_ui
+  shared_preferences: ^2.5.5
+  # A recording's words, written down by the phone's own recogniser only
+  # (Android 13+), never Whisper: never truly_transcriber or
+  # truly_chunked_transcriber here (the user, 2026-12-15).
+  truly_device_transcriber:
+    path: ../truly_device_transcriber
+
+dev_dependencies:
+  flutter_lints: ^4.0.0
+
+flutter:
+  # The Android side: ScreenRecordService and the face bubble
+  # (android/, TrulyScreenRecordPlugin.kt).
+  plugin:
+    platforms:
+      android:
+        package: org.unifiedhub.truly_screen_record
+        pluginClass: TrulyScreenRecordPlugin
+      # The iPhone side (2026-12-14): iOS's Start Broadcast sheet for the
+      # app's own Broadcast Upload extension, and the recordings it leaves
+      # in the App Group (ios/truly_screen_record, screen_broadcast.dart).
+      # The extension itself is the app's (ios/extensions/BroadcastUpload).
+      ios:
+        pluginClass: TrulyScreenRecordPlugin

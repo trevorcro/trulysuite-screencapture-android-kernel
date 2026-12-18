@@ -1,0 +1,6 @@
+// The Broadcast Upload extension's base settings (2026-12-14). Only Flutter's
+// Generated.xcconfig, for FLUTTER_BUILD_NAME and FLUTTER_BUILD_NUMBER (the
+// extension's versions must be the app's). Not Debug.xcconfig or
+// Release.xcconfig: those bring in CocoaPods' Runner settings, which would
+// link Flutter and the plugins into the extension.
+#include? "../../Flutter/Generated.xcconfig"
