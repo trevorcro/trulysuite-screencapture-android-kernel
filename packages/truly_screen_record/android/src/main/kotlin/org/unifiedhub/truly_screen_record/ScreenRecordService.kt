@@ -441,7 +441,7 @@ class ScreenRecordService : Service() {
                 if (blocked) {
                     "This app does not allow its screen to be shared: the recording shows black."
                 } else {
-                    "Truly Suite Screen Capture is recording. Tap Stop to finish."
+                    "Screen Capture Magic by Truly is recording. Tap Stop to finish."
                 },
             )
             .setOnlyAlertOnce(true)
