@@ -6,5 +6,13 @@
 	<array>
 		<string>group.com.trulysuite.screencapture</string>
 	</array>
+	<!-- truly_ui's TrulyUiPlugin: this app's build number, for A Truly Suite
+	     Launcher (the user, 2026-12-31). Its own group stays
+	     first: what it saves without naming one goes there. -->
+	<key>keychain-access-groups</key>
+	<array>
+		<string>$(AppIdentifierPrefix)com.trulysuite.screencapture</string>
+		<string>$(AppIdentifierPrefix)com.trulysuite.builds</string>
+	</array>
 </dict>
 </plist>
